@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "KhoRepo Security"
+    url: "https://github.com/fusumivietnam/khorepo/security/advisories"
+    about: "Không đăng chi tiết bảo mật nhạy cảm trong issue công khai. Xem SECURITY.md và kiểm tra khả năng báo cáo riêng tư."
