@@ -2,6 +2,8 @@
 **Phiên bản:** v1.0 · **Ngày:** 2026-12-28 · **Mục tiêu:** chỉ chạy một task trọng tâm ở một thời điểm.
 
 ## Trạng thái thực thi đã xác minh
+- **R0-01 DONE (docs):** decision register, AI protocol, execution plan, DoD đã commit và đọc lại qua GitHub API.
+- **R0-02 DONE (templates):** Issue/PR templates đã commit và đọc lại; chưa có workflow CI vì chưa bootstrap source app.
 - GitHub public và governance baseline hiện hữu.
 - **Không có bằng chứng Laravel/Flarum đã bootstrap, migration, CI hay staging chạy.**
 - Kế hoạch này không phải giấy phép tự động triển khai production hoặc thay đổi tài khoản provider.
@@ -41,7 +43,7 @@
 - **D-04:** Flarum runtime, extension/API, hosting/forum repo layout; chỉ khi tiến tới R4.
 
 ## Next executable task
-**R0-02** ngay khi bộ tài liệu R0-01 đã commit/verify; sau đó **R1-01** ở trạng thái `BLOCKED_BY_DECISION D-01` cho đến khi hoàn tất khảo sát runtime.
+**R1-01 — khảo sát runtime/compatibility trước khi bootstrap Laravel.** Trạng thái `RESEARCH_ONLY / BLOCKED_BY_DECISION D-01` cho tới khi xác minh PHP, Composer, hosting và phiên bản tương thích. Có thể làm read-only preflight ngay; không được khẳng định đã cài ứng dụng.
 
 ## Scope guardrails
 **Không bao gồm trong R1:** Flarum SSO, real-time chat, advanced ranking, AI search, R2/Brevo (OFF), microservices, custom plugin marketplace, automatic mass publication.
@@ -53,7 +55,7 @@
 - Các file docs nêu trạng thái kế hoạch; **Issue/PR và commit là bằng chứng tiến độ**. Khi xung đột, kiểm tra code và CI thực tế.
 
 ## Exit gate của mỗi milestone
-R0: tài liệu và workflow thống nhất.
+R0: tài liệu và Issue/PR workflow thống nhất; CI code checks thuộc R1/R5 khi có ứng dụng.
 R1: người dùng có thể xem và admin có thể quản lý repo nội bộ với test PASS.
 R2: GitHub sync hoạt động độc lập, chống trùng và có fallback.
 R3: website có sitemap/tracking/video nội dung được duyệt.
