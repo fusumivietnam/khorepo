@@ -1,34 +1,40 @@
-# KhoRepo — Governance & Architecture Baseline v1.0
+# KhoRepo
 
-**Ngày chuẩn hóa:** 2026-12-28  
-**Trạng thái:** Approved as planning baseline (tạm chốt stack), **NOT IMPLEMENTED / NOT DEPLOYED**.  
-**Repository:** Public GitHub repository (`fusumivietnam/khorepo`).
-**Ưu tiên:** Nội dung đã được người dùng lựa chọn trong cuộc trao đổi > quyết định này > tài liệu lịch sử Drupal.
+**KhoRepo** là nền tảng khám phá và chia sẻ các repository hữu ích, giúp người dùng tìm kiếm, đánh giá và trao đổi kinh nghiệm về công cụ, dự án mã nguồn mở.
 
-## Mục đích
-KhoRepo là hệ thống khám phá và tuyển chọn repository, cung cấp mô tả tiếng Việt, phân loại, tìm kiếm, video liên quan và liên kết cộng đồng. KhoRepo **không** phải Git hosting, bản sao toàn bộ GitHub, mạng xã hội riêng, hoặc nền tảng AI bắt buộc.
+## Tính năng định hướng
 
-## Baseline
-- **Core:** Laravel (public website + nghiệp vụ), Filament (admin).
-- **Community:** Flarum độc lập về codebase, DB, quyền và lifecycle.
-- **Storage:** ưu tiên MariaDB/MySQL; **chưa chốt engine/phiên bản** cho tới POC.
-- **Hosting:** local → staging → cPanel/DirectAdmin hoặc VPS nếu đạt requirements; ưu tiên portability.
-- **Source code:** public Git theo quyết định của chủ dự án; commit có kiểm soát, CI + kiểm thử, deployment thủ công đến khi đủ tin cậy. **Tuyệt đối không commit secret hoặc dữ liệu cá nhân/production.**
-- **Integrations:** 7 ON / 2 OFF theo docs/INTEGRATION_REGISTRY.md; ON chỉ là target configuration.
+- **Khám phá repository:** tìm kiếm, lọc theo danh mục và thẻ.
+- **Thông tin có chọn lọc:** mô tả tiếng Việt, metadata từ GitHub và liên kết nguồn.
+- **Nội dung liên quan:** bộ sưu tập và video hướng dẫn.
+- **Đóng góp cộng đồng:** đề xuất repository, cập nhật thông tin và thảo luận.
 
-## Đọc theo thứ tự
-1. `AGENTS.md` — guardrails cho con người và AI.
-2. `docs/PRODUCT_SCOPE.md` — ranh giới chức năng.
-3. `docs/ARCHITECTURE.md` — hệ thống, ranh giới lỗi, vận hành độc lập.
-4. `docs/DATA_OWNERSHIP_CONTRACT.md` — chủ sở hữu dữ liệu, ID, sync.
-5. `docs/INTEGRATION_REGISTRY.md` — bật/tắt dịch vụ, phạm vi external.
-6. `docs/OPERATIONS_RUNBOOK.md` — triển khai/backup/restore/sự cố.
-7. `docs/GOVERNANCE.md` — quyền, thay đổi và quản lý.
-8. `docs/ACCEPTANCE_AND_ROADMAP.md` — kiểm thử / tiêu chí nghiệm thu.
-9. `docs/adr/` — quyết định kiến trúc.
+## Nền tảng
 
-## Di sản trước đây
-Các gói `khorepo-baseline-v1`, `khorepo-r0-kit-v1.1`, `khorepo-hosting-portable-v1.2`, `khorepo-core-r1-v1.3`, `khorepo-r1-execution-v1.4` dựa trên Drupal được đánh dấu **SUPERSEDED / REFERENCE ONLY**. Không copy AGENTS.md, Drupal bootstrap scripts hoặc Composer dependencies từ đó vào source Laravel mới.
+| Thành phần | Công nghệ |
+| --- | --- |
+| Ứng dụng web | Laravel |
+| Quản trị nội dung | Filament |
+| Diễn đàn cộng đồng | Flarum |
+| Dữ liệu repository | GitHub REST API |
+| Video | YouTube Embed |
 
-## Điều chưa kiểm chứng
-Chưa có bằng chứng runtime Laravel/Flarum, schema/migrations, forum SSO, CI, kết nối provider, staging, production hoặc backup/restore thực tế. Tài liệu này **không phải source app Laravel**.
+KhoRepo và Flarum được thiết kế như hai ứng dụng độc lập, liên kết qua API và định danh; mỗi hệ thống quản lý dữ liệu và vòng đời triển khai riêng. Các dịch vụ bên ngoài được tích hợp theo nhu cầu, có thể vô hiệu hóa mà không làm mất dữ liệu cốt lõi.
+
+## Tài liệu dự án
+
+- [Phạm vi sản phẩm](docs/PRODUCT_SCOPE.md)
+- [Kiến trúc](docs/ARCHITECTURE.md)
+- [Quy ước dữ liệu và đồng bộ](docs/DATA_OWNERSHIP_CONTRACT.md)
+- [Các dịch vụ tích hợp](docs/INTEGRATION_REGISTRY.md)
+- [Quản lý và vận hành](docs/GOVERNANCE.md)
+- [Lộ trình phát triển](docs/ACCEPTANCE_AND_ROADMAP.md)
+- [Quy tắc đóng góp và phát triển](AGENTS.md)
+
+## Trạng thái
+
+Dự án đang ở giai đoạn thiết lập nền tảng và phát triển ban đầu. Repository hiện cung cấp tài liệu kiến trúc; ứng dụng chưa có bản phát hành để cài đặt hoặc sử dụng.
+
+---
+
+**KhoRepo** · Discover · Share · Discuss
