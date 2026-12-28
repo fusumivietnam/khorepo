@@ -52,7 +52,7 @@
 - [#1 R1-01](https://github.com/fusumivietnam/khorepo/issues/1) · [#2 R1-02](https://github.com/fusumivietnam/khorepo/issues/2) · [#3 R1-03](https://github.com/fusumivietnam/khorepo/issues/3) · [#4 R1-04](https://github.com/fusumivietnam/khorepo/issues/4) · [#5 R1-05](https://github.com/fusumivietnam/khorepo/issues/5)
 - [#6 R2-01](https://github.com/fusumivietnam/khorepo/issues/6) · [#7 R2-02](https://github.com/fusumivietnam/khorepo/issues/7) · [#8 OPS-01](https://github.com/fusumivietnam/khorepo/issues/8) · [#9 R4-01 DEFERRED](https://github.com/fusumivietnam/khorepo/issues/9)
 - Repo-wide GitHub governance, single Project and Settings checklist: [GITHUB_MANAGEMENT.md](GITHUB_MANAGEMENT.md).
-- **GitHub Project/ruleset/security UI chưa được áp dụng** bởi connector trong lượt triển khai này. Do not mark OPS-01 DONE until verified.
+- **GitHub Project #8:** Owner xác nhận đã tạo: [KhoRepo Project](https://github.com/users/fusumivietnam/projects/8). Items/fields chưa kiểm chứng. Ruleset/security settings chưa xác minh. OPS-01 chưa DONE.
 
 ## Tracking
 - Một GitHub Issue cho mỗi task khi bắt đầu, không nhất thiết tạo hàng loạt Issue khi chưa phân công.
