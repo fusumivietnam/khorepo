@@ -71,3 +71,19 @@ After executing:
 - Ruleset can be switched to Evaluate/Disabled or deleted in **Settings → Rules → Rulesets** by an authorized admin.
 - Vulnerability alerts and private reporting can be disabled via corresponding Security settings if necessary.
 - Do not use `git push --force` to roll back docs or workflows. Use revert/PR.
+
+## 7. Direct GraphQL workaround for Project #8
+On 2026-12-28 the owner verified `viewer.projectV2(number:8).items.totalCount = 11` through `gh api graphql`, while `gh project view/field-list/item-list` reported `GraphQL: API rate limit already exceeded` even after upgrading to CLI 2.108.0. Thus a working direct GraphQL query does not imply the `gh project` subcommands are usable.
+
+The project sync helper now uses **only** `gh api graphql` for Project reads and batched field writes. It assumes the four custom fields and Issues #1–#9 already exist (verified in the earlier shell log). It does not recreate Project items or fields.
+
+```bash
+cd /home/fusumi/projects/khorepo
+git pull --ff-only
+python3 -m py_compile scripts/sync_github_project.py
+DRY_RUN=1 bash scripts/setup-github-project.sh
+# Only if dry run lists 30 planned assignments without error:
+bash scripts/setup-github-project.sh
+```
+
+The dry run performs one GraphQL read and **zero writes**. If even the direct read is rate-limited, stop; don't create more tokens or keep retrying. Verify field values on [Project #8](https://github.com/users/fusumivietnam/projects/8) after success. `gh project` commands are intentionally excluded from this workaround.
