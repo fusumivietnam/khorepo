@@ -1,29 +1,31 @@
 # Roadmap & Acceptance Gates
 
+**Canonical task-by-task plan:** [EXECUTION_PLAN.md](EXECUTION_PLAN.md).  
+**Decision blockers:** [DECISION_REGISTER.md](DECISION_REGISTER.md).  
+**Quality gate:** [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md).
+
 ## Milestones
 | Milestone | Deliverable | Gate |
 |---|---|---|
-| R0 Governance | This baseline, public GitHub repo, decision register | Versioned docs; conflicts removed; no secrets |
-| R1 Core | Laravel + Filament CRUD, repository listing/detail, search/filter | Works locally with fixtures; test logs |
-| R2 Data Sync | GitHub adapter + independent queue sync | Duplicate prevention; rate limit/retry; API failure doesn't block browsing |
-| R3 Content/SEO | Curated topic, YouTube links, canonical/sitemap, analytics | Public page and indexing behavior tested |
-| R4 Community | Flarum independent deploy, repo-to-topic mapping, moderation | Forum outage doesn't break directory; no cross-DB access |
-| R5 Reliability | Contract tests, backup+restore, staging, monitoring | Documented reproducible recovery and upgrade |
+| R0 Governance | Public GitHub repo, decisions, task protocol, issue/PR templates | Docs consistent; no secrets; links verified |
+| R1 Core | Laravel + Filament CRUD, repository listing/detail, search/filter | App tested locally, fixtures and permission tests |
+| R2 Data Sync | GitHub adapter + per-repo independent queued sync | Dedup, rename, rate-limit/retry, cached fallback |
+| R3 Content/SEO | Curated topics, YouTube refs, canonical/sitemap, analytics | Public content and indexing/track behavior tested |
+| R4 Community | Independent Flarum + topic mapping + moderation | Forum outage does not break directory; no DB coupling |
+| R5 Reliability | CI, staging, contract tests, backup/restore, upgrade rehearsal | Evidence for recovery & independent release |
 
-## MVP tests
-- Submit duplicate GitHub URL and changed owner/name → no second repo; mapping maintained.
-- Edit Vietnamese description then sync → editorial data unchanged.
-- Sync fails, page and search work with last good snapshot and timestamp.
-- Two workers race to create a topic → at most one mapping / no duplicate topic after reconciliation.
-- Disable YouTube embed → page still readable, video references retained.
-- Disable GitHub connector → no *new* sync jobs; existing job checks toggle before side effect.
-- Flarum offline → main directory still serves, including repo detail.
-- Malicious submission → validation, rate limit, review queue; no direct publish.
-- Basic permission checks across owner/admin/editor/moderator/member/guest.
-- Backup and restore isolated DBs separately; mapping consistency tested.
+## MVP test scenarios
+- Duplicate GitHub URL / repository renamed → one stable mapping.
+- GitHub sync after editorial change → Vietnamese editorial content remains unchanged.
+- GitHub API unreachable → directory and cached metadata remain usable.
+- Concurrent/retried forum topic creation → no duplicate public topics or mapping after reconciliation.
+- Turn off YouTube/GitHub integration → core pages still work; retained data not deleted.
+- Forum offline → repository browse/search/detail works.
+- Untrusted submissions → validation, moderation, rate limiting and no automatic publication.
+- Permission tests for relevant admin/editor/member actions.
+- Backup/restore Core and Forum independently; mapping integrity checked.
 
-## Required reporting
-For each milestone capture: commit SHA, environment/versions, migrations applied, exact test commands/results, screenshots/logs where appropriate, known risks, rollback/recovery instructions. No inferred PASS.
+## Evidence and change control
+Each finished task must link to commit/PR, environment and versions, test commands with PASS/FAIL/NOT RUN status, risks/limitations, rollback impact. A design document is not proof of working code. Do not infer completion from roadmap status.
 
-## Exit criteria for changing stack
-Only consider replacing core/framework after POC comparison shows major functionality, cost, performance or security limitations that cannot be remedied acceptably; decision via ADR.
+Stack change only after comparative POC and approved ADR, not because an assistant prefers another framework.
