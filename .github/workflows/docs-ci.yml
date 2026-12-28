@@ -38,3 +38,8 @@ jobs:
           python-version: '3.12'
       - name: Validate local doc links and JSON
         run: python scripts/check_docs.py
+      - name: Validate shell and Python script syntax
+        run: |
+          bash -n scripts/setup-github-project.sh
+          bash -n scripts/setup-github-security.sh
+          python -m py_compile scripts/check_docs.py
