@@ -28,6 +28,7 @@ Mỗi quyết định có ID, phạm vi, trạng thái, bằng chứng/căn cứ
 | DEC-014 | Công cụ search nâng cao (Scout/Meilisearch) | DEFERRED | Chỉ sau benchmark truy vấn thực |
 | DEC-015 | Cloudflare R2 và Brevo | DEFERRED | OFF trong profile; dùng provider tương đương khi có quyết định |
 | DEC-016 | Các gói tài liệu/bootstraps Drupal cũ | SUPERSEDED | Không sử dụng cho source hiện hành |
+| DEC-017 | Giấy phép mã nguồn public (LICENSE) | OPEN | Không tự chọn MIT/GPL/Apache; Owner quyết định trước khi chấp nhận đóng góp code bên ngoài |
 
 ## Danh sách quyết định thực sự cần sớm
 1. **D-01 cho R1-01:** chọn phiên bản Laravel/Filament, PHP/extensions tương thích. Phải đối chiếu documentation + môi trường thực và test composer install.
