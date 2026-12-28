@@ -3,7 +3,7 @@
 
 ## Trạng thái thực thi đã xác minh
 - **R0-01 DONE (docs):** decision register, AI protocol, execution plan, DoD đã commit và đọc lại qua GitHub API.
-- **R0-02 DONE (templates):** Issue/PR templates đã commit và đọc lại; chưa có workflow CI vì chưa bootstrap source app.
+- **R0-02 DONE (templates):** Issue/PR templates đã commit và đọc lại; đã có workflow kiểm tra docs và syntax script, **chưa có CI kiểm thử PHP/Laravel** vì chưa bootstrap source app.
 - GitHub public và governance baseline hiện hữu.
 - **Không có bằng chứng Laravel/Flarum đã bootstrap, migration, CI hay staging chạy.**
 - Kế hoạch này không phải giấy phép tự động triển khai production hoặc thay đổi tài khoản provider.
@@ -52,7 +52,7 @@
 - [#1 R1-01](https://github.com/fusumivietnam/khorepo/issues/1) · [#2 R1-02](https://github.com/fusumivietnam/khorepo/issues/2) · [#3 R1-03](https://github.com/fusumivietnam/khorepo/issues/3) · [#4 R1-04](https://github.com/fusumivietnam/khorepo/issues/4) · [#5 R1-05](https://github.com/fusumivietnam/khorepo/issues/5)
 - [#6 R2-01](https://github.com/fusumivietnam/khorepo/issues/6) · [#7 R2-02](https://github.com/fusumivietnam/khorepo/issues/7) · [#8 OPS-01](https://github.com/fusumivietnam/khorepo/issues/8) · [#9 R4-01 DEFERRED](https://github.com/fusumivietnam/khorepo/issues/9)
 - Repo-wide GitHub governance, single Project and Settings checklist: [GITHUB_MANAGEMENT.md](GITHUB_MANAGEMENT.md).
-- **GitHub Project #8:** Owner xác nhận đã tạo: [KhoRepo Project](https://github.com/users/fusumivietnam/projects/8). Items/fields chưa kiểm chứng. Ruleset/security settings chưa xác minh. OPS-01 chưa DONE.
+- **GitHub Project #8:** Owner xác nhận đã tạo: [KhoRepo Project](https://github.com/users/fusumivietnam/projects/8). Items/fields chưa kiểm chứng. Đã commit [CLI runbook](GITHUB_CLI_RUNBOOK.md) và scripts để Owner áp dụng cài đặt còn thiếu; chưa xác minh thực thi. Ruleset/security settings chưa xác minh. OPS-01 chưa DONE.
 
 ## Tracking
 - Một GitHub Issue cho mỗi task khi bắt đầu, không nhất thiết tạo hàng loạt Issue khi chưa phân công.
