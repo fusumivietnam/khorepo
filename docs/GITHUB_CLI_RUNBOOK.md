@@ -27,7 +27,9 @@ If already cloned: run `git pull --ff-only` on a clean `main` instead of cloning
 DRY_RUN=1 bash scripts/setup-github-project.sh
 bash scripts/setup-github-project.sh
 ```
-Expected: Project fields Priority / Component / Phase / Decision blocker (if absent); add Issues #1..#9 and open PRs; assign known phases, components, priorities. Existing `Status` values are **not** overwritten. Script checks for existing URLs to reduce duplicate work.
+Expected: Project fields Priority / Component / Phase / Decision blocker (if absent); add Issues #1..#9 and open PRs; assign known phases, components, priorities. Existing `Status` values are **not** overwritten. The helper `scripts/sync_github_project.py` reads item/field lists once, sends field updates in small GraphQL batches and can be rerun without creating duplicate items.
+
+**If you already added the 11 items and hit `GraphQL: API rate limit exceeded`:** Do not retry repeatedly. Check reset via `gh api rate_limit --jq '.resources.graphql | {remaining,limit,reset}'` and `date -d @RESET_EPOCH`. After the reset, `git pull --ff-only` then execute the optimized script once. The existing 11 items will be reused and only field values remain to finish.
 
 ```bash
 gh project field-list 8 --owner fusumivietnam
