@@ -1,0 +1,58 @@
+name: "KhoRepo — Task"
+description: "Công việc phát triển có phạm vi và tiêu chí nghiệm thu rõ"
+title: "[R1-XX] "
+labels: []
+body:
+  - type: input
+    id: task
+    attributes:
+      label: "Task ID"
+      description: "Ví dụ R1-01, R2-02"
+      placeholder: "R1-01"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Mục tiêu / kết quả mong đợi"
+      placeholder: "Một kết quả có thể kiểm chứng"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Trong phạm vi"
+      placeholder: "- ..."
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: "Ngoài phạm vi"
+      placeholder: "- ..."
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Phụ thuộc / quyết định blocking"
+      placeholder: "DEC-007; R0-01 hoặc None"
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Tiêu chí nghiệm thu"
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: "Cách kiểm tra / evidence"
+      placeholder: "Test commands, screenshots/logs, expected output"
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: "Ảnh hưởng dữ liệu / bảo mật / rollback"
+      placeholder: "None nếu không tác động"
