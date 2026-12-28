@@ -1,0 +1,43 @@
+{
+  "profile": "khorepo-integrations-v1",
+  "date": "2026-12-28",
+  "target_only": true,
+  "services": {
+    "github_api": {
+      "enabled": true,
+      "control": "laravel"
+    },
+    "cloudflare_dns_cdn": {
+      "enabled": true,
+      "control": "external"
+    },
+    "cloudflare_turnstile": {
+      "enabled": true,
+      "control": "per-app"
+    },
+    "google_search_console": {
+      "enabled": true,
+      "control": "external; API optional"
+    },
+    "cloudflare_web_analytics": {
+      "enabled": true,
+      "control": "script/external"
+    },
+    "uptimerobot": {
+      "enabled": true,
+      "control": "external"
+    },
+    "youtube_embed": {
+      "enabled": true,
+      "control": "laravel"
+    },
+    "brevo_email": {
+      "enabled": false,
+      "control": "mail-driver"
+    },
+    "cloudflare_r2": {
+      "enabled": false,
+      "control": "filesystem-driver"
+    }
+  }
+}
