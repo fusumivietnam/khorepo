@@ -1,6 +1,6 @@
 # GitHub Management — KhoRepo
 
-**Status:** GitHub repository public; source of truth for Core. **Project, Rulesets và security settings chưa xác minh được bật**, theo dõi ở [OPS-01](https://github.com/fusumivietnam/khorepo/issues/8).
+**Status:** GitHub repository public; source of truth for Core. Owner đã cung cấp liên kết [KhoRepo Project #8](https://github.com/users/fusumivietnam/projects/8) và xác nhận đã tạo Project (2026-12-28). **Chưa xác minh được board fields, số items và quyền truy cập Project qua kết nối.** Rulesets và security settings chưa xác nhận; theo dõi ở [OPS-01](https://github.com/fusumivietnam/khorepo/issues/8).
 
 ## Organization model
 - **Một GitHub Project** tên `KhoRepo Development` ở cấp tài khoản `fusumivietnam`, dùng để quản lý Issues/PR của nhiều repos. Không cần project riêng cho Laravel/Flarum.
@@ -9,8 +9,9 @@
 - Không tạo `khorepo-shared` cho tới khi có dùng chung code và version contract thực sự.
 - Laravel và Flarum quản lý dependencies qua Composer, không fork upstream frameworks chỉ để quản lý dự án.
 
-## Project configuration — target, not applied
-Project name: `KhoRepo Development`
+## Project configuration — user-provided Project, fields not verified
+Project URL: https://github.com/users/fusumivietnam/projects/8
+Project name target: `KhoRepo Development` (chưa đọc được tên thực tế qua API)
 Views:
 1. **Board:** Todo / In Progress / In Review / Blocked / Done.
 2. **Backlog table:** group by Milestone, sort by Priority.
@@ -22,7 +23,7 @@ Fields:
 - `Milestone`: R0..R5 or repository milestone once created.
 - `Decision blocker`: plain text DEC-xxx, optional.
 
-Issues #1–#9 have already been created. Add them to this board only after Project exists, without duplicating the issues.
+Issues #1–#9 đã tạo; **chưa xác minh đã nằm trong Project #8**. Hãy thêm các Issue còn thiếu vào Project; không tạo trùng.
 
 ## Branch policy — target, not applied
 Default `main`. Suggested Ruleset for main:
@@ -42,7 +43,7 @@ Default `main`. Suggested Ruleset for main:
 - `CONTRIBUTING.md`: external contribution scope and safe PR procedure.
 
 ## UI-only Settings checklist
-1. GitHub → Projects: create single `KhoRepo Development` Project, add issues #1..#9, set views and fields.
+1. [KhoRepo Project #8](https://github.com/users/fusumivietnam/projects/8): **đã được Owner xác nhận tạo**; cần xác minh/tạo views, fields và thêm issues #1..#9 nếu còn thiếu.
 2. Repo → Settings → Rules → Rulesets: add main branch ruleset, validate effective enforcement on current plan. Do not hard-block solo contributor.
 3. Repo → Settings → Actions → General: restrict untrusted workflows/permissions as appropriate, default read-only token.
 4. Repo → Settings → Security & analysis: inspect Dependabot alerts/security updates, secret scanning availability and enable supported protective features.
