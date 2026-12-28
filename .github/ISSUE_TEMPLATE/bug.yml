@@ -1,0 +1,32 @@
+name: "KhoRepo — Bug report"
+description: "Báo lỗi có thể tái hiện, không chứa dữ liệu riêng tư"
+title: "[BUG] "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "Hành vi lỗi"
+      description: "Mô tả lỗi đã xảy ra và kết quả mong đợi"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "Cách tái hiện"
+      description: "Các bước tối thiểu, không chia sẻ credentials"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Môi trường / phiên bản"
+      placeholder: "Local/Staging, OS/PHP/Browser versions nếu có"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Bằng chứng đã biên tập"
+      description: "Log, ảnh; che toàn bộ token/PII"
