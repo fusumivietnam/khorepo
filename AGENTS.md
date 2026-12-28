@@ -1,26 +1,40 @@
-# AGENTS.md — KhoRepo Coding & Change Policy
+# AGENTS.md — KhoRepo Development Rules
 
-## Nguyên tắc bắt buộc
-- Đọc `README.md`, `docs/PRODUCT_SCOPE.md`, `docs/ARCHITECTURE.md`, `docs/DATA_OWNERSHIP_CONTRACT.md`, `docs/INTEGRATION_REGISTRY.md` trước khi thay đổi kiến trúc/mã nguồn.
-- Stack **tạm chốt**: Laravel + Filament (core/admin), Flarum (forum độc lập); không tự đổi framework hoặc dựng microservices.
-- Quyết định công nghệ phiên bản, DB engine và auth/SSO **chưa chốt**: xác minh yêu cầu phiên bản chính thức và POC trước khi khóa dependency.
-- Trình tự ưu tiên: Laravel/Filament/Flarum built-ins → package có bảo trì, license phù hợp → custom code giới hạn có test; dùng framework abstraction (mail, cache, storage, queue) trước khi tự làm adapter.
-- Mọi external provider là **optional dependency**; lỗi provider không được phá repository browse/search. Không dùng chung DB, tables, passwords, sessions, vendor directories hay migrations giữa Laravel và Flarum.
-- Không tự tạo repo GitHub, push, merge, deploy, đổi DNS, bật dịch vụ trả phí hoặc thay đổi cấu hình live nếu chưa có ủy quyền cụ thể.
-- Repository **Public**: chỉ commit nội dung được phép công bố; không bao giờ đưa secrets, API token, production dataset, private credential, dữ liệu cá nhân vào commit, tài liệu, log hoặc artifact.
-- Không chạy lệnh phá hủy dữ liệu (`migrate:fresh`, `db:wipe`, DROP, force-push, delete storage) trên dữ liệu thật; backup và verify restore trước migration rủi ro.
-- Không dựng feature ngoài MVP hay tự động đăng hàng loạt nội dung không qua kiểm duyệt.
-- Không tuyên bố "đã chạy", "đã test", "đã kết nối" khi thiếu log chứng minh. Phân biệt `DESIGNED`, `IMPLEMENTED`, `TESTED`, `DEPLOYED`.
+## Đọc trước mỗi nhiệm vụ
+1. `docs/DECISION_REGISTER.md` — điều đã khóa, điều đang mở, quyền tự quyết.
+2. `docs/AI_WORK_PROTOCOL.md` — cách nhận việc, kiểm chứng, xử lý thiếu thông tin.
+3. `docs/EXECUTION_PLAN.md` — task hiện tại, phụ thuộc, việc ngoài phạm vi.
+4. `docs/DEFINITION_OF_DONE.md` — tiêu chí nghiệm thu và báo cáo bằng chứng.
+5. Khi task có liên quan: `docs/PRODUCT_SCOPE.md`, `docs/ARCHITECTURE.md`, `docs/DATA_OWNERSHIP_CONTRACT.md`, `docs/INTEGRATION_REGISTRY.md`, `docs/OPERATIONS_RUNBOOK.md`, `docs/adr/`.
 
-## Quy trình thay đổi
-1. Xác minh code, phiên bản, môi trường và phạm vi yêu cầu.
-2. Trình bày thay đổi nhỏ nhất, dependency mới, dữ liệu bị ảnh hưởng và kế hoạch rollback.
-3. Nếu vượt baseline, thêm ADR trong `docs/adr/` (Context/Decision/Consequences/Status).
-4. Implement, thêm test phù hợp và migration theo hướng expand/contract khi thay đổi schema.
-5. Report test là PASS/FAIL/NOT RUN với lệnh/log; chỉ thực thi deploy theo quyền đã cho.
+**Chỉ thực hiện đúng một task đã được giao/ủy quyền.** Không tự động bắt đầu task kế tiếp. Không tự động triển khai sản phẩm chỉ vì kế hoạch có task.
 
-## Do not conflate
-- `ON` trong integration registry = mong muốn kích hoạt, **không phải** đã được kết nối.
-- Cloudflare DNS/CDN và UptimeRobot là external/controlled: Filament chỉ hiển thị trạng thái/tài liệu, không trực tiếp kiểm soát hạ tầng.
-- Tắt Brevo không có nghĩa không cần email giao dịch; chọn SMTP/transport hợp lệ trước khi mở đăng ký.
-- Flarum identity và moderation là miền riêng; SSO chỉ khi có POC và quyết định ADR.
+## Architecture boundaries
+- Stack tạm chốt: **Laravel + Filament** (Core/Admin), **Flarum** (forum độc lập). Không tự đổi framework/DB engine/version còn OPEN; khi thực sự chặn task, nghiên cứu/POC và trình lựa chọn trước.
+- **Core và Forum không dùng chung tables/credentials/session/vendor/migrations.** Kết nối bằng versioned API/external references.
+- Metadata GitHub, nội dung biên tập và thảo luận có chủ sở hữu riêng; không ghi đè dữ liệu chéo nguồn.
+- Tích hợp bên ngoài là optional dependencies, cần timeout, retry có hạn, fallback, idempotency; lỗi provider không làm dừng directory.
+- Thứ tự giải pháp: Laravel/Filament/Flarum built-ins → maintained packages → minimal custom code có test.
+- ON/OFF trong registry là **target configuration**, không phải chứng nhận đã kết nối. Cloudflare DNS/CDN, UptimeRobot kiểm soát từ external dashboards.
+- Brevo OFF nhưng public signup/password recovery vẫn cần transactional email phù hợp. R2 OFF; storage migration cần kiểm chứng dữ liệu.
+
+## Authority, safety & public repository
+- Không tự thêm features ngoài scope hoặc tự thay đổi LOCKED decisions; yêu cầu mới mâu thuẫn phải chỉ ra xung đột.
+- Public GitHub repository: **không commit secret, token, credential, PII, production exports hoặc private data.**
+- Không tự force push, xóa dữ liệu, đổi DNS, bật tính năng trả phí, kích hoạt provider, push/merge/deploy ngoài phạm vi được ủy quyền.
+- Không thực hiện lệnh xóa dữ liệu live (`migrate:fresh`, `db:wipe`, DROP, delete storage); có backup, restore plan và sự cho phép khi migration rủi ro.
+- Không thay đổi trực tiếp bảng của Flarum từ Laravel; không dùng quyền DB cross-app.
+
+## Process (task loop)
+1. Read live Git repo and relevant docs, not assumed files or historical ZIPs.
+2. Identify task ID, owner intent, blocked dependencies, files changed, acceptance, risks.
+3. If blocked by material OPEN decision, report decision gate and non-destructive findings; do not hallucinate defaults.
+4. Implement smallest authorized change; test and inspect diff/secrets.
+5. Report actual commit/PR + `PASS / FAIL / NOT RUN` evidence; separate `DESIGNED`, `IMPLEMENTED`, `TESTED`, `DEPLOYED`.
+6. Update docs/ADR/task state only where appropriate; stop at task boundary.
+
+## Explicit exclusions unless authorized
+No mass auto-publishing, AI finder, standalone social network, realtime chat, microservices, graph/vector DB, plugin marketplace, unnecessary cloud dependencies, SSO before ADR and POC.
+
+## If docs conflict
+Use confirmed user decision + `docs/DECISION_REGISTER.md` / accepted ADR, then Product Scope & Data Ownership, then Execution Plan. Do not silently choose a deprecated plan. See `docs/AI_WORK_PROTOCOL.md`.
