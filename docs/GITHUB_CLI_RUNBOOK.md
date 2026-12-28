@@ -5,10 +5,11 @@
 **Status:** Scripts committed for Owner execution; do **not** mark Project fields/Ruleset/Security as APPLIED until command output is verified.
 
 ## 0. Requirements
-- Install official [GitHub CLI](https://cli.github.com/), with a recent version supporting `gh project item-edit --field --value` (CLI 2.97+).
-- GitHub CLI authentication: `gh auth login`, `gh auth status`.
+- Install official [GitHub CLI](https://cli.github.com/), with GitHub CLI 2.46.0 or later supporting ID-based `gh project item-edit` flags.
+- Your WSL Ubuntu 26.04.1 / `gh 2.46.0` / `project` token scope have been verified from Owner-provided terminal output (2026-12-28). GitHub CLI authentication: `gh auth login`, `gh auth status`.
 - Authorize Projects: `gh auth refresh -s project`.
 - Bash shell on Linux/macOS, or Git Bash/WSL on Windows; no PAT in command line or committed files.
+- `gh 2.46.0` uses node IDs for item edits (`--id`, `--project-id`, `--field-id`, `--single-select-option-id`/`--text`); script resolves IDs automatically. No upgrade needed solely for this workflow.
 - These scripts use account `fusumivietnam`, Project #8 and repository `fusumivietnam/khorepo` explicitly; inspect before reuse elsewhere.
 
 ## 1. Fetch latest project content
