@@ -1,0 +1,13 @@
+# Documentation-only baseline; not a Laravel app
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.sqlite
+.DS_Store
+node_modules/
+vendor/
+.idea/
+.vscode/
