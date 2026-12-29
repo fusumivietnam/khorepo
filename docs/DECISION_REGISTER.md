@@ -18,7 +18,7 @@ Mỗi quyết định có ID, phạm vi, trạng thái, bằng chứng/căn cứ
 | DEC-004 | Quyền sở hữu dữ liệu riêng theo app, không JOIN cross-DB | LOCKED | Xem `DATA_OWNERSHIP_CONTRACT.md` / ADR-0001 |
 | DEC-005 | 7 tích hợp ON và 2 OFF | LOCKED | **Chính sách mục tiêu**, chưa xác nhận kết nối; xem registry |
 | DEC-006 | GitHub metadata và nội dung biên tập không ghi đè nhau | LOCKED | Per-source ownership / sync state độc lập |
-| DEC-007 | Laravel/Filament exact version và PHP/extensions | OPEN | **Chặn R1-01**; tra tài liệu chính thức, kiểm tra runtime rồi ghi ADR |
+| DEC-007 | Laravel 13 / Filament 5 với PHP 8.5 | PROVISIONAL (POC PASS) | WSL POC Laravel **13.49.0**, Filament **5.12.7**, Livewire **4.4.14**, PHP **8.5.4**, Composer **2.9.5**; 3 migration mặc định MariaDB PASS, 2 sample tests PASS. Chưa nhập app vào repo chính, chưa kiểm thử quyền Filament, chưa xác minh production runtime. Khóa lockfile sau khi tích hợp và được duyệt. |
 | DEC-008 | **MariaDB** làm DB chính; **11.8 LTS** là baseline trên Ubuntu 26.04 | LOCKED (engine); PROVISIONAL (production version) | Không dùng SQLite làm DB mặc định; Laravel development và integration tests chạy MariaDB, InnoDB/utf8mb4. Hosting production phải xác minh phiên bản MariaDB trước deploy; Core và Flarum dùng DB/user riêng |
 | DEC-009 | Frontend công khai: Blade mặc định hay thêm Livewire | OPEN | **Chặn R1-04**; ưu tiên Blade server-rendered, Livewire chỉ nếu cần tương tác |
 | DEC-010 | Source layout của Core/Flarum; Flarum repo riêng? | OPEN | Quyết định trước R4; R1 chỉ cần Core trong repo hiện có |
