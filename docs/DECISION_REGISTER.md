@@ -19,7 +19,7 @@ Mỗi quyết định có ID, phạm vi, trạng thái, bằng chứng/căn cứ
 | DEC-005 | 7 tích hợp ON và 2 OFF | LOCKED | **Chính sách mục tiêu**, chưa xác nhận kết nối; xem registry |
 | DEC-006 | GitHub metadata và nội dung biên tập không ghi đè nhau | LOCKED | Per-source ownership / sync state độc lập |
 | DEC-007 | Laravel/Filament exact version và PHP/extensions | OPEN | **Chặn R1-01**; tra tài liệu chính thức, kiểm tra runtime rồi ghi ADR |
-| DEC-008 | DB engine/version (MariaDB hay MySQL) | OPEN | **Chặn migration chuẩn của R1-02**; so sánh host/JSON/index/test |
+| DEC-008 | **MariaDB** làm DB chính; **11.8 LTS** là baseline trên Ubuntu 26.04 | LOCKED (engine); PROVISIONAL (production version) | Không dùng SQLite làm DB mặc định; Laravel development và integration tests chạy MariaDB, InnoDB/utf8mb4. Hosting production phải xác minh phiên bản MariaDB trước deploy; Core và Flarum dùng DB/user riêng |
 | DEC-009 | Frontend công khai: Blade mặc định hay thêm Livewire | OPEN | **Chặn R1-04**; ưu tiên Blade server-rendered, Livewire chỉ nếu cần tương tác |
 | DEC-010 | Source layout của Core/Flarum; Flarum repo riêng? | OPEN | Quyết định trước R4; R1 chỉ cần Core trong repo hiện có |
 | DEC-011 | Hosting dev & runtime queue/cron | OPEN | Chặn deploy staging; không chặn viết/test local |
@@ -32,7 +32,7 @@ Mỗi quyết định có ID, phạm vi, trạng thái, bằng chứng/căn cứ
 
 ## Danh sách quyết định thực sự cần sớm
 1. **D-01 cho R1-01:** chọn phiên bản Laravel/Filament, PHP/extensions tương thích. Phải đối chiếu documentation + môi trường thực và test composer install.
-2. **D-02 cho R1-02:** một DB engine/phiên bản được hỗ trợ bởi hosting/dev, cách dùng JSON và index.
+2. **D-02 cho R1-02:** MariaDB đã chọn; 11.8 LTS cho Ubuntu dev. Cần xác minh version thực tế trên production, JSON/index/collation và migration tests trước khi đánh dấu R1-02 DONE.
 3. **D-03 cho R1-04:** frontend tối thiểu Blade, có/không Livewire sau UI prototype.
 
 Không yêu cầu giải quyết DEC-010..015 trước khi có dependency thực sự.
