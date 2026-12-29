@@ -11,3 +11,20 @@ node_modules/
 vendor/
 .idea/
 .vscode/
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+
+# PHPUnit
+.phpunit.result.cache
+.phpunit-watcher.yml
+
+# Laravel runtime
+/bootstrap/cache/*.php
+/storage/framework/views/*.php
+/storage/logs/*.log
+/public/storage
+
+# Local environment
+/.phpunit.cache/
