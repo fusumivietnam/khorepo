@@ -38,7 +38,7 @@
 
 ## D-01 .. D-04 gates
 - **D-01:** compatible PHP/Laravel/Filament versions, CLI/Composer tested; có thể đề xuất một matrix không tự quyết.
-- **D-02:** chosen DB and version, migration connection/index features; verify hosting compatibility.
+- **D-02:** MariaDB đã được chọn trong DEC-008; Ubuntu 26.04 baseline 11.8 LTS. Dev/test phải dùng MariaDB, không dùng SQLite mặc định. Cần thử migration/index/JSON và xác minh phiên bản production hosting trước deploy.
 - **D-03:** frontend view strategy và UI minimum; chỉ quyết định khi xây public UI.
 - **D-04:** Flarum runtime, extension/API, hosting/forum repo layout; chỉ khi tiến tới R4.
 
