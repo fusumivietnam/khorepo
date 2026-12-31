@@ -3,9 +3,9 @@
 
 ## Trạng thái thực thi đã xác minh
 - **R0-01 DONE (docs):** decision register, AI protocol, execution plan, DoD đã commit và đọc lại qua GitHub API.
-- **R0-02 DONE (templates):** Issue/PR templates đã commit và đọc lại; đã có workflow kiểm tra docs và syntax script, **chưa có CI kiểm thử PHP/Laravel** vì chưa bootstrap source app.
-- GitHub public và governance baseline hiện hữu.
-- **Không có bằng chứng Laravel/Flarum đã bootstrap, migration, CI hay staging chạy.**
+- **R0-02 DONE (templates):** Issue/PR templates đã commit; Documentation CI đã PASS trên GitHub Actions.
+- **R1-01 TESTED / REVIEW:** Laravel 13.49.0 + Filament 5.12.7 đã tích hợp trong repo (commit `f5b7194`); local MariaDB 11.8.6: migrations mặc định và 3 tests/5 assertions PASS; [Laravel CI PASS](https://github.com/fusumivietnam/khorepo/actions/runs/52870239323) trên PHP 8.5 + MariaDB 11.8, [Documentation CI PASS](https://github.com/fusumivietnam/khorepo/actions/runs/52870218311). DEC-007 còn PROVISIONAL, cần Owner chốt để đóng gate quản trị.
+- GitHub public và governance baseline hiện hữu; **Flarum, nghiệp vụ R1-02, staging/production chưa triển khai**.
 - Kế hoạch này không phải giấy phép tự động triển khai production hoặc thay đổi tài khoản provider.
 
 ## Quy tắc điều hành
@@ -43,7 +43,7 @@
 - **D-04:** Flarum runtime, extension/API, hosting/forum repo layout; chỉ khi tiến tới R4.
 
 ## Next executable task
-**R1-01 — khảo sát runtime/compatibility trước khi bootstrap Laravel.** Trạng thái `RESEARCH_ONLY / BLOCKED_BY_DECISION D-01` cho tới khi xác minh PHP, Composer, hosting và phiên bản tương thích. Có thể làm read-only preflight ngay; không được khẳng định đã cài ứng dụng.
+**R1-02 — chuẩn bị thiết kế schema repository / MariaDB.** Được làm preflight và schema design dựa trên [DATA_OWNERSHIP_CONTRACT.md](DATA_OWNERSHIP_CONTRACT.md); trước khi viết/merge migrations cần hoàn tất gate quyết định còn liên quan. R1-01 đã đạt runtime + CI tests, chờ Owner khóa DEC-007 để chuyển từ REVIEW sang DONE. Không khẳng định staging/production hoặc chức năng CRUD đã hoàn tất.
 
 ## Scope guardrails
 **Không bao gồm trong R1:** Flarum SSO, real-time chat, advanced ranking, AI search, R2/Brevo (OFF), microservices, custom plugin marketplace, automatic mass publication.
@@ -52,7 +52,7 @@
 - [#1 R1-01](https://github.com/fusumivietnam/khorepo/issues/1) · [#2 R1-02](https://github.com/fusumivietnam/khorepo/issues/2) · [#3 R1-03](https://github.com/fusumivietnam/khorepo/issues/3) · [#4 R1-04](https://github.com/fusumivietnam/khorepo/issues/4) · [#5 R1-05](https://github.com/fusumivietnam/khorepo/issues/5)
 - [#6 R2-01](https://github.com/fusumivietnam/khorepo/issues/6) · [#7 R2-02](https://github.com/fusumivietnam/khorepo/issues/7) · [#8 OPS-01](https://github.com/fusumivietnam/khorepo/issues/8) · [#9 R4-01 DEFERRED](https://github.com/fusumivietnam/khorepo/issues/9)
 - Repo-wide GitHub governance, single Project and Settings checklist: [GITHUB_MANAGEMENT.md](GITHUB_MANAGEMENT.md).
-- **GitHub Project #8:** Owner xác nhận đã tạo: [KhoRepo Project](https://github.com/users/fusumivietnam/projects/8). Items/fields chưa kiểm chứng. Đã commit [CLI runbook](GITHUB_CLI_RUNBOOK.md) và scripts để Owner áp dụng cài đặt còn thiếu; chưa xác minh thực thi. Ruleset/security settings chưa xác minh. OPS-01 chưa DONE.
+- **GitHub Project #8:** Owner đã tạo: [KhoRepo Project](https://github.com/users/fusumivietnam/projects/8). 11 items và fields được kiểm chứng một phần; metadata mapping chưa hoàn tất. GitHub API trả về không có ruleset tại lần rà soát 31/12/2026; OPS-01 chưa DONE. Không coi security settings là đã hoàn thành.
 
 ## Tracking
 - Một GitHub Issue cho mỗi task khi bắt đầu, không nhất thiết tạo hàng loạt Issue khi chưa phân công.
