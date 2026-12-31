@@ -13,12 +13,12 @@ Mỗi quyết định có ID, phạm vi, trạng thái, bằng chứng/căn cứ
 | ID | Quyết định | Trạng thái | Phạm vi / điều kiện |
 |---|---|---|---|
 | DEC-001 | Repository `fusumivietnam/khorepo` là **Public** | LOCKED | Không push secret/dữ liệu riêng tư; đổi visibility cần chỉ thị mới |
-| DEC-002 | Laravel + Filament cho Core/Admin | PROVISIONAL | Ứng viên thực thi R1; POC/requirements trước khi khóa version |
+| DEC-002 | Laravel + Filament cho Core/Admin | PROVISIONAL (bootstrap TESTED) | Đã tích hợp Core vào `main`; tiếp tục dùng baseline hiện tại cho R1, chưa coi là phát hành production |
 | DEC-003 | Flarum làm cộng đồng độc lập | PROVISIONAL | Không cần triển khai trước R4; không dùng chung DB/schema |
 | DEC-004 | Quyền sở hữu dữ liệu riêng theo app, không JOIN cross-DB | LOCKED | Xem `DATA_OWNERSHIP_CONTRACT.md` / ADR-0001 |
 | DEC-005 | 7 tích hợp ON và 2 OFF | LOCKED | **Chính sách mục tiêu**, chưa xác nhận kết nối; xem registry |
 | DEC-006 | GitHub metadata và nội dung biên tập không ghi đè nhau | LOCKED | Per-source ownership / sync state độc lập |
-| DEC-007 | Laravel 13 / Filament 5 với PHP 8.5 | PROVISIONAL (POC PASS) | WSL POC Laravel **13.49.0**, Filament **5.12.7**, Livewire **4.4.14**, PHP **8.5.4**, Composer **2.9.5**; 3 migration mặc định MariaDB PASS, 2 sample tests PASS. Chưa nhập app vào repo chính, chưa kiểm thử quyền Filament, chưa xác minh production runtime. Khóa lockfile sau khi tích hợp và được duyệt. |
+| DEC-007 | Laravel 13 / Filament 5, PHP 8.5 baseline | PROVISIONAL (bootstrap + CI PASS) | Source đã có trên `main` (commit `f5b7194`); local PHP **8.5.4**, Laravel **13.49.0**, Filament **5.12.7**, Livewire **4.4.14**, Composer **2.9.5**, MariaDB **11.8.6**; 3 migrations mặc định và 3 tests/5 assertions PASS. [Laravel/MariaDB CI PASS](https://github.com/fusumivietnam/khorepo/actions/runs/52870239323). Lockfile đã commit, nhưng exact version và production runtime chưa được Owner khóa; admin authorization và nghiệp vụ thuộc R1-03. |
 | DEC-008 | **MariaDB** làm DB chính; **11.8 LTS** là baseline trên Ubuntu 26.04 | LOCKED (engine); PROVISIONAL (production version) | Không dùng SQLite làm DB mặc định; Laravel development và integration tests chạy MariaDB, InnoDB/utf8mb4. Hosting production phải xác minh phiên bản MariaDB trước deploy; Core và Flarum dùng DB/user riêng |
 | DEC-009 | Frontend công khai: Blade mặc định hay thêm Livewire | OPEN | **Chặn R1-04**; ưu tiên Blade server-rendered, Livewire chỉ nếu cần tương tác |
 | DEC-010 | Source layout của Core/Flarum; Flarum repo riêng? | OPEN | Quyết định trước R4; R1 chỉ cần Core trong repo hiện có |
@@ -31,7 +31,7 @@ Mỗi quyết định có ID, phạm vi, trạng thái, bằng chứng/căn cứ
 | DEC-017 | Giấy phép mã nguồn public (LICENSE) | OPEN | Không tự chọn MIT/GPL/Apache; Owner quyết định trước khi chấp nhận đóng góp code bên ngoài |
 
 ## Danh sách quyết định thực sự cần sớm
-1. **D-01 cho R1-01:** chọn phiên bản Laravel/Filament, PHP/extensions tương thích. Phải đối chiếu documentation + môi trường thực và test composer install.
+1. **D-01 cho R1-01:** compatibility/POC, Composer install, local smoke và CI đã PASS; baseline đang dùng trong code. Owner cần xác nhận trước khi nâng exact-version decision từ PROVISIONAL lên LOCKED; chưa xác minh hosting production.
 2. **D-02 cho R1-02:** MariaDB đã chọn; 11.8 LTS cho Ubuntu dev. Cần xác minh version thực tế trên production, JSON/index/collation và migration tests trước khi đánh dấu R1-02 DONE.
 3. **D-03 cho R1-04:** frontend tối thiểu Blade, có/không Livewire sau UI prototype.
 
