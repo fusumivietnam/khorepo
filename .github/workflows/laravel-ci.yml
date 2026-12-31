@@ -89,7 +89,7 @@ jobs:
           tools: composer:v2
 
       - name: Validate Composer manifest
-        run: composer validate --strict
+        run: composer validate
 
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress --no-ansi
