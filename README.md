@@ -33,7 +33,7 @@ KhoRepo và Flarum được thiết kế như hai ứng dụng độc lập, li�
 
 ## Trạng thái
 
-Dự án đang ở giai đoạn thiết lập nền tảng và phát triển ban đầu. Repository hiện cung cấp tài liệu kiến trúc; ứng dụng chưa có bản phát hành để cài đặt hoặc sử dụng.
+Dự án đang ở giai đoạn thiết lập nền tảng và phát triển ban đầu. Core Laravel **13.49.0** và Filament **5.12.7** đã được bootstrap; MariaDB **11.8** là database chính. Các migrations Laravel mặc định và kiểm thử cơ bản đã chạy thành công trên WSL và GitHub Actions. **Chưa có bản phát hành hoặc triển khai production**; các tính năng danh mục repository, CRUD và giao diện công khai còn trong lộ trình R1.
 
 ---
 
