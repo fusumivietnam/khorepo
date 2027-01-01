@@ -5,7 +5,7 @@
 - **R0-01 DONE (docs):** decision register, AI protocol, execution plan, DoD đã commit và đọc lại qua GitHub API.
 - **R0-02 DONE (templates):** Issue/PR templates đã commit; Documentation CI đã PASS trên GitHub Actions.
 - **R1-01 DONE (2027-01-01):** PHP **8.6.1** + MariaDB **12.3.4** (Docker port 3307) đã được xác minh trên WSL; Laravel 13.x / Filament 5.x bootstrap; Composer `php:^8.6` + lockfile commit `c1b2cc6`; OpenSpout v4.33.3 vá ba security advisories commit `06af0ad`; local PHPUnit 3/3 PASS, [Laravel CI + Composer audit PASS](https://github.com/fusumivietnam/khorepo/actions/runs/53151881723). [Issue #1 đã đóng](https://github.com/fusumivietnam/khorepo/issues/1). Chưa production deployment.
-- **R1-02 DONE (2027-01-01):** Repository catalog migration, 6 Eloquent models, synthetic fixtures, feature tests đã commit. [CI PHP 8.6 / MariaDB 12.3](https://github.com/fusumivietnam/khorepo/actions/runs/53152669736) **9 tests / 34 assertions PASS**, security audit PASS, migration rollback/re-apply PASS. [Issue #2 đã đóng](https://github.com/fusumivietnam/khorepo/issues/2); [Schema contract](R1_02_SCHEMA.md).\n- GitHub public và governance baseline hiện hữu; **Filament CRUD, GitHub sync, Flarum và staging/production chưa triển khai**.
+- **R1-02 DONE (2027-01-01):** Repository catalog migration, 6 Eloquent models, synthetic fixtures, feature tests đã commit. [CI PHP 8.6 / MariaDB 12.3](https://github.com/fusumivietnam/khorepo/actions/runs/53152669736) **9 tests / 34 assertions PASS**, security audit PASS, migration rollback/re-apply PASS. [Issue #2 đã đóng](https://github.com/fusumivietnam/khorepo/issues/2); [Schema contract](R1_02_SCHEMA.md).\n- GitHub public và governance baseline hiện hữu; **R1-03 Filament CRUD đã IMPLEMENTED, đang chờ CI và WSL nghiệm thu**; GitHub sync, Flarum và staging/production chưa triển khai.
 - Kế hoạch này không phải giấy phép tự động triển khai production hoặc thay đổi tài khoản provider.
 
 ## Quy tắc điều hành
@@ -43,7 +43,7 @@
 - **D-04:** Flarum runtime, extension/API, hosting/forum repo layout; chỉ khi tiến tới R4.
 
 ## Next executable task
-**R1-03 — Filament CRUD repository/taxonomy và phân quyền editor/admin.** R1-02 schema/fixtures/tests đã DONE trên CI MariaDB 12.3; bước tiếp theo cần feature tests về quyền truy cập/validation và workflow publication. WSL chưa xác minh chạy catalog migration mới; chạy migration trên Core dev DB khi đồng bộ local. Không suy ra production đã triển khai. Không khẳng định staging/production hoặc chức năng CRUD đã hoàn tất.
+**R1-03 IN_PROGRESS — Filament CRUD + phân quyền editor/admin.** Đã thêm migration `users.role` (default `contributor`), panel login + strict policy, các resources Repository/RepositoryContent/Category/Tag, review-state guards và Livewire feature tests; [tài liệu R1-03](R1_03_ADMIN.md). PHP 8.6/MariaDB 12.3 CI run mới đang chờ nghiệm thu; chưa xác minh WSL chạy migration role và UI tests. R1-02 đã PASS trên cả WSL và CI. Không suy ra production đã triển khai.
 
 ## Scope guardrails
 **Không bao gồm trong R1:** Flarum SSO, real-time chat, advanced ranking, AI search, R2/Brevo (OFF), microservices, custom plugin marketplace, automatic mass publication.
