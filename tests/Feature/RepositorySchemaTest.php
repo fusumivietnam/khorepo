@@ -117,6 +117,19 @@ class RepositorySchemaTest extends TestCase
         $this->assertSame('Mô tả tiếng Việt được biên tập', $repo->contents()->first()->summary);
     }
 
+    public function test_synthetic_fixture_seeder_is_idempotent(): void
+    {
+        $this->seed(\Database\Seeders\RepositoryFixtureSeeder::class);
+        $this->seed(\Database\Seeders\RepositoryFixtureSeeder::class);
+
+        $this->assertSame(1, Repository::where('github_id', 900000000001)->count());
+        $this->assertSame(1, RepositoryContent::count());
+        $this->assertSame(1, RepositorySourceMetadata::count());
+        $this->assertSame(1, IntegrationSyncState::count());
+        $this->assertSame(1, DB::table('category_repository')->count());
+        $this->assertSame(1, DB::table('repository_tag')->count());
+    }
+
     public function test_taxonomy_pivots_cannot_duplicate_memberships(): void
     {
         $repo = $this->makeRepository();
