@@ -19,7 +19,9 @@ class EditRepository extends EditRecord
     {
         // Preserve publication state even if an editor crafts the submitted payload.
         if (! auth()->user()?->isAdmin()) {
-            $data['publication_status'] = $this->record->publication_status;
+            $data['publication_status'] = $this->record->publication_status === 'published'
+                ? 'in_review'
+                : $this->record->publication_status;
         }
 
         return $data;
