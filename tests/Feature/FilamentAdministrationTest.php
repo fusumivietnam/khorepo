@@ -170,6 +170,36 @@ class FilamentAdministrationTest extends TestCase
         $this->assertSame('approved', $content->fresh()->review_status);
     }
 
+    public function test_editor_updates_to_published_records_require_new_review(): void
+    {
+        $editor = $this->userWithRole('editor');
+        $repo = Repository::create(array_merge($this->repositoryAttributes(), [
+            'publication_status' => 'published',
+        ]));
+        $content = RepositoryContent::create([
+            'repository_id' => $repo->id,
+            'locale' => 'vi',
+            'summary' => 'Đã phê duyệt',
+            'review_status' => 'approved',
+        ]);
+
+        Livewire::actingAs($editor)
+            ->test(EditRepository::class, ['record' => $repo->id])
+            ->fillForm(['name' => 'review-needed', 'full_name' => 'sample/review-needed'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('in_review', $repo->fresh()->publication_status);
+
+        Livewire::actingAs($editor)
+            ->test(EditRepositoryContent::class, ['record' => $content->id])
+            ->fillForm(['summary' => 'Đã sửa, chờ duyệt'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('in_review', $content->fresh()->review_status);
+    }
+
     public function test_invalid_slug_and_duplicate_repository_are_rejected_by_form(): void
     {
         $admin = $this->userWithRole('admin');
