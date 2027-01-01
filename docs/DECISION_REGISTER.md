@@ -30,6 +30,11 @@ Mỗi quyết định có ID, phạm vi, trạng thái, bằng chứng/căn cứ
 | DEC-016 | Các gói tài liệu/bootstraps Drupal cũ | SUPERSEDED | Không sử dụng cho source hiện hành |
 | DEC-017 | Giấy phép mã nguồn public (LICENSE) | OPEN | Không tự chọn MIT/GPL/Apache; Owner quyết định trước khi chấp nhận đóng góp code bên ngoài |
 
+## Kiểm thử nâng cấp không thay baseline (2027-01-01)
+- CI đang kiểm thử ma trận **PHP 8.5 / 8.6 × MariaDB 11.8 / 12.3** qua [Laravel + MariaDB CI](https://github.com/fusumivietnam/khorepo/blob/main/.github/workflows/laravel-ci.yml).
+- PHP 8.6 và MariaDB 12.3 là **candidates for compatibility testing only**, không được coi là đã triển khai hay được Owner chốt.
+- DEC-007 và DEC-008 vẫn giữ baseline hiện tại PHP 8.5 + MariaDB 11.8; nâng cấp local, staging hay production đòi hỏi quyết định riêng và backup/rollback.
+
 ## Danh sách quyết định thực sự cần sớm
 1. **D-01 cho R1-01:** compatibility/POC, Composer install, local smoke và CI đã PASS; baseline đang dùng trong code. Owner cần xác nhận trước khi nâng exact-version decision từ PROVISIONAL lên LOCKED; chưa xác minh hosting production.
 2. **D-02 cho R1-02:** MariaDB đã chọn; 11.8 LTS cho Ubuntu dev. Cần xác minh version thực tế trên production, JSON/index/collation và migration tests trước khi đánh dấu R1-02 DONE.
