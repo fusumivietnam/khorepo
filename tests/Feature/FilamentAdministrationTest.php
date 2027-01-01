@@ -3,6 +3,9 @@
 namespace Tests\Feature;
 
 use App\Filament\Admin\Resources\CategoryResource;
+use App\Filament\Admin\Resources\RepositoryContentResource\Pages\CreateRepositoryContent;
+use App\Filament\Admin\Resources\RepositoryContentResource\Pages\EditRepositoryContent;
+use App\Models\RepositoryContent;
 use App\Filament\Admin\Resources\RepositoryResource;
 use App\Filament\Admin\Resources\RepositoryResource\Pages\CreateRepository;
 use App\Filament\Admin\Resources\RepositoryResource\Pages\EditRepository;
@@ -127,6 +130,44 @@ class FilamentAdministrationTest extends TestCase
             ->assertHasNoFormErrors();
 
         $this->assertSame('published', $repo->fresh()->publication_status);
+    }
+
+    public function test_editor_can_draft_content_but_only_admin_can_approve(): void
+    {
+        $editor = $this->userWithRole('editor');
+        $admin = $this->userWithRole('admin');
+        $repo = Repository::create($this->repositoryAttributes());
+
+        Livewire::actingAs($editor)
+            ->test(CreateRepositoryContent::class)
+            ->fillForm([
+                'repository_id' => $repo->id,
+                'locale' => 'vi',
+                'summary' => 'Tóm tắt bằng tiếng Việt',
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $content = RepositoryContent::where('repository_id', $repo->id)->firstOrFail();
+        $this->assertSame('draft', $content->review_status);
+        $this->assertSame(1, $content->revision);
+
+        Livewire::actingAs($editor)
+            ->test(EditRepositoryContent::class, ['record' => $content->id])
+            ->fillForm(['summary' => 'Đã bổ sung nội dung'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('draft', $content->fresh()->review_status);
+        $this->assertSame(2, $content->fresh()->revision);
+
+        Livewire::actingAs($admin)
+            ->test(EditRepositoryContent::class, ['record' => $content->id])
+            ->fillForm(['review_status' => 'approved'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('approved', $content->fresh()->review_status);
     }
 
     public function test_invalid_slug_and_duplicate_repository_are_rejected_by_form(): void
