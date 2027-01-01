@@ -10,7 +10,7 @@
 **Chỉ thực hiện đúng một task đã được giao/ủy quyền.** Không tự động bắt đầu task kế tiếp. Không tự động triển khai sản phẩm chỉ vì kế hoạch có task.
 
 ## Architecture boundaries
-- Stack tạm chốt: **Laravel + Filament** (Core/Admin), **Flarum** (forum độc lập). Không tự đổi framework/DB engine/version còn OPEN; khi thực sự chặn task, nghiên cứu/POC và trình lựa chọn trước.
+- **Core development baseline (Owner LOCKED 2027-01-01): PHP 8.6.x + MariaDB 12.3.x LTS + Laravel 13.x + Filament 5.x.** WSL/hosting chỉ được đánh dấu đang dùng baseline này sau khi kiểm tra thực tế; CI primary phải PASS. Flarum forum độc lập, chưa triển khai trước R4. Không tự đổi framework, DB engine hoặc major version đã LOCKED.
 - **Core và Forum không dùng chung tables/credentials/session/vendor/migrations.** Kết nối bằng versioned API/external references.
 - Metadata GitHub, nội dung biên tập và thảo luận có chủ sở hữu riêng; không ghi đè dữ liệu chéo nguồn.
 - Tích hợp bên ngoài là optional dependencies, cần timeout, retry có hạn, fallback, idempotency; lỗi provider không làm dừng directory.
