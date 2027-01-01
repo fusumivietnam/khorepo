@@ -18,7 +18,9 @@ class EditRepositoryContent extends EditRecord
     protected function mutateFormDataBeforeSave(array $data): array
     {
         if (! auth()->user()?->isAdmin()) {
-            $data['review_status'] = $this->record->review_status;
+            $data['review_status'] = $this->record->review_status === 'approved'
+                ? 'in_review'
+                : $this->record->review_status;
         }
 
         $data['revision'] = $this->record->revision + 1;
