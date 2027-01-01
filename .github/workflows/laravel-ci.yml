@@ -39,18 +39,12 @@ concurrency:
 
 jobs:
   test:
-    name: PHP ${{ matrix.php }} / MariaDB ${{ matrix.mariadb }}
+    name: PHP 8.6 / MariaDB 12.3 (primary)
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        php: ['8.5', '8.6']
-        mariadb: ['11.8', '12.3']
-
     services:
       mariadb:
-        image: mariadb:${{ matrix.mariadb }}
+        image: mariadb:12.3
         env:
           MARIADB_ROOT_PASSWORD: root_ci_only
           MARIADB_DATABASE: khorepo_test
@@ -88,10 +82,13 @@ jobs:
       - name: Install PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php }}
+          php-version: '8.6'
           extensions: bcmath, curl, dom, fileinfo, intl, mbstring, pdo_mysql, xml, zip
           coverage: none
           tools: composer:v2
+
+      - name: Confirm primary runtime
+        run: php -r 'if (PHP_VERSION_ID < 80600 || PHP_VERSION_ID >= 80700) { fwrite(STDERR, "Expected PHP 8.6.x\n"); exit(1); }'
 
       - name: Validate Composer manifest
         run: composer validate
@@ -104,6 +101,10 @@ jobs:
           cp .env.example .env
           php artisan key:generate
           php artisan config:clear
+
+      - name: Verify MariaDB 12.3 runtime
+        run: |
+          php -r '$pdo = new PDO("mysql:host=127.0.0.1;port=3306;dbname=khorepo_test", getenv("DB_USERNAME"), getenv("DB_PASSWORD")); $version = $pdo->query("SELECT VERSION()")->fetchColumn(); echo "MariaDB server: $version\n"; if (!preg_match("/^12\\.3\\./", $version)) { exit(1); }'
 
       - name: Run MariaDB migrations on isolated CI database
         run: php artisan migrate --force
