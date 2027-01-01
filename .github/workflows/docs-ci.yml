@@ -43,4 +43,5 @@ jobs:
         run: |
           bash -n scripts/setup-github-project.sh
           bash -n scripts/setup-github-security.sh
+          bash -n scripts/preflight-primary-runtime.sh
           python -m py_compile scripts/check_docs.py scripts/sync_github_project.py
