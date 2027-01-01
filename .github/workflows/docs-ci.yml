@@ -44,4 +44,5 @@ jobs:
           bash -n scripts/setup-github-project.sh
           bash -n scripts/setup-github-security.sh
           bash -n scripts/preflight-primary-runtime.sh
+          bash -n scripts/setup-local-mariadb-12.3.sh
           python -m py_compile scripts/check_docs.py scripts/sync_github_project.py
