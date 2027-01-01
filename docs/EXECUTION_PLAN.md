@@ -4,7 +4,7 @@
 ## Trạng thái thực thi đã xác minh
 - **R0-01 DONE (docs):** decision register, AI protocol, execution plan, DoD đã commit và đọc lại qua GitHub API.
 - **R0-02 DONE (templates):** Issue/PR templates đã commit; Documentation CI đã PASS trên GitHub Actions.
-- **R1-01 TESTED / REVIEW:** Laravel 13.x + Filament 5.x đã tích hợp trên `main` (commit `f5b7194`); 3 local tests/5 assertions trên runtime cũ PASS. Owner đã **LOCKED PHP 8.6 / MariaDB 12.3 LTS** làm baseline mới; [ma trận tương thích 4/4 PASS](https://github.com/fusumivietnam/khorepo/actions/runs/53146671710). Primary CI được chuyển sang 8.6/12.3; cần kiểm tra run mới, đồng bộ Composer lockfile nếu siết ràng buộc PHP và kiểm chứng WSL để hoàn tất R1-01 runtime migration.
+- **R1-01 DONE (2027-01-01):** PHP **8.6.1** + MariaDB **12.3.4** (Docker port 3307) đã được xác minh trên WSL; Laravel 13.x / Filament 5.x bootstrap; Composer `php:^8.6` + lockfile commit `c1b2cc6`; OpenSpout v4.33.3 vá ba security advisories commit `06af0ad`; local PHPUnit 3/3 PASS, [Laravel CI + Composer audit PASS](https://github.com/fusumivietnam/khorepo/actions/runs/53151881723). [Issue #1 đã đóng](https://github.com/fusumivietnam/khorepo/issues/1). Chưa production deployment.
 - GitHub public và governance baseline hiện hữu; **Flarum, nghiệp vụ R1-02, staging/production chưa triển khai**.
 - Kế hoạch này không phải giấy phép tự động triển khai production hoặc thay đổi tài khoản provider.
 
@@ -37,13 +37,13 @@
 | R5-03 | Load/search/sync profiling theo dữ liệu thật | R5-02 | Baseline latency/DB usage và quyết định scale dựa trên số liệu |
 
 ## D-01 .. D-04 gates
-- **D-01:** Owner quyết định PHP 8.6 + Laravel 13.x + Filament 5.x (DEC-007 LOCKED); cần xác thực runtime local, CI primary và Composer lockfile trước DONE.
+- **D-01:** DONE — Owner LOCKED PHP 8.6 + Laravel 13.x + Filament 5.x (DEC-007); WSL, lockfile, Composer audit và primary CI đã PASS.
 - **D-02:** MariaDB 12.3 LTS (DEC-008 LOCKED) là target cho schema R1-02. Dev/test phải dùng MariaDB, không dùng SQLite. Cần kiểm thử index/JSON/collation trên 12.3; production hosting chưa chọn.
 - **D-03:** frontend view strategy và UI minimum; chỉ quyết định khi xây public UI.
 - **D-04:** Flarum runtime, extension/API, hosting/forum repo layout; chỉ khi tiến tới R4.
 
 ## Next executable task
-**R1-02 — chuẩn bị thiết kế schema repository / MariaDB.** Được làm preflight và schema design dựa trên [DATA_OWNERSHIP_CONTRACT.md](DATA_OWNERSHIP_CONTRACT.md); trước khi viết/merge migrations cần hoàn tất gate quyết định còn liên quan. R1-01 đã có xác nhận baseline PHP 8.6 / MariaDB 12.3; còn phải đối chiếu CI primary, Composer và WSL trước khi DONE. Không khẳng định staging/production hoặc chức năng CRUD đã hoàn tất.
+**R1-02 — chuẩn bị thiết kế schema repository / MariaDB.** Được làm preflight và schema design dựa trên [DATA_OWNERSHIP_CONTRACT.md](DATA_OWNERSHIP_CONTRACT.md); trước khi viết/merge migrations cần hoàn tất gate quyết định còn liên quan. R1-01 đã DONE trên WSL/CI; có thể bắt đầu R1-02 trên MariaDB 12.3, không suy ra production đã triển khai. Không khẳng định staging/production hoặc chức năng CRUD đã hoàn tất.
 
 ## Scope guardrails
 **Không bao gồm trong R1:** Flarum SSO, real-time chat, advanced ranking, AI search, R2/Brevo (OFF), microservices, custom plugin marketplace, automatic mass publication.
