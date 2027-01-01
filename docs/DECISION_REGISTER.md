@@ -18,8 +18,8 @@ Mỗi quyết định có ID, phạm vi, trạng thái, bằng chứng/căn cứ
 | DEC-004 | Quyền sở hữu dữ liệu riêng theo app, không JOIN cross-DB | LOCKED | Xem `DATA_OWNERSHIP_CONTRACT.md` / ADR-0001 |
 | DEC-005 | 7 tích hợp ON và 2 OFF | LOCKED | **Chính sách mục tiêu**, chưa xác nhận kết nối; xem registry |
 | DEC-006 | GitHub metadata và nội dung biên tập không ghi đè nhau | LOCKED | Per-source ownership / sync state độc lập |
-| DEC-007 | Laravel 13 / Filament 5, PHP 8.5 baseline | PROVISIONAL (bootstrap + CI PASS) | Source đã có trên `main` (commit `f5b7194`); local PHP **8.5.4**, Laravel **13.49.0**, Filament **5.12.7**, Livewire **4.4.14**, Composer **2.9.5**, MariaDB **11.8.6**; 3 migrations mặc định và 3 tests/5 assertions PASS. [Laravel/MariaDB CI PASS](https://github.com/fusumivietnam/khorepo/actions/runs/52870239323). Lockfile đã commit, nhưng exact version và production runtime chưa được Owner khóa; admin authorization và nghiệp vụ thuộc R1-03. |
-| DEC-008 | **MariaDB** làm DB chính; **11.8 LTS** là baseline trên Ubuntu 26.04 | LOCKED (engine); PROVISIONAL (production version) | Không dùng SQLite làm DB mặc định; Laravel development và integration tests chạy MariaDB, InnoDB/utf8mb4. Hosting production phải xác minh phiên bản MariaDB trước deploy; Core và Flarum dùng DB/user riêng |
+| DEC-007 | Laravel 13 / Filament 5 / **PHP 8.6** | **LOCKED (development target 2027-01-01)** | Owner chốt PHP **8.6.x** làm tuyến chính từ đầu, Laravel **13.x** và Filament **5.x** giữ nguyên cho Core; [ma trận tương thích 4/4 PASS](https://github.com/fusumivietnam/khorepo/actions/runs/53146671710). `composer.lock` hiện giữ nguyên cho tới khi đồng bộ Composer có kiểm chứng; chưa xác minh PHP 8.6 trên WSL hoặc hosting. |
+| DEC-008 | **MariaDB 12.3 LTS** làm database chính | **LOCKED (development target 2027-01-01)** | Owner chốt MariaDB **12.3.x** làm tuyến chính cho schema mới; CI dùng `mariadb:12.3`, InnoDB/utf8mb4. WSL hiện được báo trước đó là **11.8.6**, chưa nâng; hosting chưa lựa chọn, không khẳng định đã cài 12.3 bên ngoài CI. Core/Flarum sử dụng DB và credentials độc lập. |
 | DEC-009 | Frontend công khai: Blade mặc định hay thêm Livewire | OPEN | **Chặn R1-04**; ưu tiên Blade server-rendered, Livewire chỉ nếu cần tương tác |
 | DEC-010 | Source layout của Core/Flarum; Flarum repo riêng? | OPEN | Quyết định trước R4; R1 chỉ cần Core trong repo hiện có |
 | DEC-011 | Hosting dev & runtime queue/cron | OPEN | Chặn deploy staging; không chặn viết/test local |
@@ -30,14 +30,15 @@ Mỗi quyết định có ID, phạm vi, trạng thái, bằng chứng/căn cứ
 | DEC-016 | Các gói tài liệu/bootstraps Drupal cũ | SUPERSEDED | Không sử dụng cho source hiện hành |
 | DEC-017 | Giấy phép mã nguồn public (LICENSE) | OPEN | Không tự chọn MIT/GPL/Apache; Owner quyết định trước khi chấp nhận đóng góp code bên ngoài |
 
-## Kiểm thử nâng cấp không thay baseline (2027-01-01)
-- CI đang kiểm thử ma trận **PHP 8.5 / 8.6 × MariaDB 11.8 / 12.3** qua [Laravel + MariaDB CI](https://github.com/fusumivietnam/khorepo/blob/main/.github/workflows/laravel-ci.yml).
-- PHP 8.6 và MariaDB 12.3 là **candidates for compatibility testing only**, không được coi là đã triển khai hay được Owner chốt.
-- DEC-007 và DEC-008 vẫn giữ baseline hiện tại PHP 8.5 + MariaDB 11.8; nâng cấp local, staging hay production đòi hỏi quyết định riêng và backup/rollback.
+## Quyết định chuyển baseline (2027-01-01)
+- **Owner phê duyệt** PHP **8.6.x + MariaDB 12.3.x LTS** làm nền tảng phát triển chính cho KhoRepo từ đầu; đây là *quyết định công nghệ*, không phải xác nhận đã nâng WSL/hosting.
+- [Ma trận 4/4 PASS](https://github.com/fusumivietnam/khorepo/actions/runs/53146671710) là bằng chứng tương thích baseline migrations và tests. [Laravel CI](https://github.com/fusumivietnam/khorepo/blob/main/.github/workflows/laravel-ci.yml) chuyển sang cặp **8.6/12.3** bắt buộc; phải có run mới PASS trước khi đóng gate.
+- Laravel 13.x, Filament 5.x và lockfile hiện hành giữ nguyên; **không tự động cập nhật lên major khác**. `composer.json` hiện khai báo PHP tối thiểu `^8.3` (kế thừa Laravel skeleton), chưa áp dụng ràng buộc `^8.6`; muốn đổi phải đồng bộ `composer.lock` bằng Composer, không sửa tay hash.
+- WSL cần được kiểm chứng/cài PHP 8.6 và MariaDB 12.3 trước khi gọi môi trường local là đã nâng. Chưa có deployment, nên không có migration production; nếu dữ liệu local cần bảo toàn, sao lưu trước khi nâng MariaDB.
 
 ## Danh sách quyết định thực sự cần sớm
-1. **D-01 cho R1-01:** compatibility/POC, Composer install, local smoke và CI đã PASS; baseline đang dùng trong code. Owner cần xác nhận trước khi nâng exact-version decision từ PROVISIONAL lên LOCKED; chưa xác minh hosting production.
-2. **D-02 cho R1-02:** MariaDB đã chọn; 11.8 LTS cho Ubuntu dev. Cần xác minh version thực tế trên production, JSON/index/collation và migration tests trước khi đánh dấu R1-02 DONE.
+1. **D-01 cho R1-01:** Owner đã LOCKED tuyến chính PHP 8.6 / MariaDB 12.3; cần CI primary PASS, cập nhật Composer lock/require đúng quy trình và xác minh WSL trước khi đánh dấu runtime local DONE.
+2. **D-02 cho R1-02:** MariaDB 12.3 LTS được chọn làm target schema; cần xác minh JSON/index/collation và migration tests trên 12.3 trước khi đánh dấu R1-02 DONE; hosting production chưa chọn.
 3. **D-03 cho R1-04:** frontend tối thiểu Blade, có/không Livewire sau UI prototype.
 
 Không yêu cầu giải quyết DEC-010..015 trước khi có dependency thực sự.
