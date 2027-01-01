@@ -1,6 +1,6 @@
 # R1-03 — Filament administration and publication policy
 
-**Implementation target:** PHP 8.6, Laravel 13, Filament 5, MariaDB 12.3. **Core database only**; no access to Flarum tables. **No production deployment.**
+**Implementation target:** PHP 8.6, Laravel 13, Filament 5, MariaDB 12.3. **GitHub CI acceptance:** [17 tests / 96 assertions PASS](https://github.com/fusumivietnam/khorepo/actions/runs/53153593863), Composer audit PASS, latest migration rollback/re-apply PASS. **Core database only**; no access to Flarum tables. **No production deployment.**
 
 ## Role model and panel security
 
@@ -19,6 +19,26 @@
 | Create/edit/delete categories and tags | Denied | Denied | Allowed |
 
 Role assignment is **manual and operator-controlled**, not automatically granted to any existing user, sample user, email domain, or public request. Before using the panel on local development, create an account via a trusted local management workflow (e.g. Tinker) and explicitly set its `role` to `admin` or `editor` after verifying identity. Do not commit shared passwords or deploy this as a self-service role elevation API.
+
+## Provision the first local admin (explicit operator action)
+
+The official Filament 5 command prompts for account details. It creates a normal user with `role=contributor` under this project's fail-closed policy; creating a Filament account does **not** grant admin access automatically.
+
+```bash
+php artisan migrate --force
+php artisan make:filament-user
+php artisan tinker
+```
+
+In the interactive Tinker session, look up **only the newly created and verified local account** by its actual email (replace the placeholder) and explicitly grant the role:
+
+```php
+$user = App\Models\User::where('email', 'YOUR_ACTUAL_EMAIL@example.com')->firstOrFail();
+$user->forceFill(['role' => 'admin'])->save();
+$user->fresh()->role;
+```
+
+Exit Tinker with `exit`. This administrative operation requires shell access to the Core project. Do not use a sample account, reuse a known shared password, paste credentials into Git or expose a public role-management endpoint. Start the local Laravel web server with `php artisan serve` and visit `http://127.0.0.1:8000/admin` only when you wish to test the UI.
 
 ## Editorial safeguards
 
